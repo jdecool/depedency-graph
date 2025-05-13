@@ -1,0 +1,62 @@
+{
+    "name": "jdecool/php-cli-template",
+    "description": "My CLI project description",
+    "license": "MIT",
+    "type": "project",
+    "authors": [
+        {
+            "name": "Jérémy DECOOL",
+            "email": "contact@jdecool.fr"
+        }
+    ],
+    "require": {
+        "php": "^8.4",
+        "symfony/config": "^7.2",
+        "symfony/console": "^7.2",
+        "symfony/dependency-injection": "^7.2",
+        "symfony/dotenv": "^7.2",
+        "symfony/finder": "^7.2"
+    },
+    "require-dev": {
+        "ergebnis/composer-normalize": "^2.43",
+        "friendsofphp/php-cs-fixer": "^3.60",
+        "phpstan/extension-installer": "^1.4",
+        "phpstan/phpstan": "^2.0",
+        "phpunit/phpunit": "^12.0",
+        "symfony/var-dumper": "^7.2"
+    },
+    "autoload": {
+        "psr-4": {
+            "JDecool\\DependencyGraph\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "JDecool\\DependencyGraph\\Tests\\": "tests/"
+        }
+    },
+    "config": {
+        "allow-plugins": {
+            "ergebnis/composer-normalize": true,
+            "phpstan/extension-installer": true
+        },
+        "sort-packages": true
+    },
+    "scripts": {
+        "post-install-cmd": [
+            "@composer normalize"
+        ],
+        "post-update-cmd": [
+            "@composer normalize"
+        ],
+        "lint": [
+            "@lint.cs",
+            "@lint.phpstan"
+        ],
+        "lint.cs": "PHP_CS_FIXER_IGNORE_ENV=1 php-cs-fixer fix --diff --verbose",
+        "lint.cs@ci": "PHP_CS_FIXER_IGNORE_ENV=1 php-cs-fixer fix --diff --verbose --dry-run",
+        "lint.phpstan": "phpstan analyze",
+        "tests": "phpunit",
+        "tests@ci": "phpunit --testdox --coverage-text"
+    }
+}
